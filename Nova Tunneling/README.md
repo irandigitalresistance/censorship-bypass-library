@@ -1,6 +1,6 @@
 # Nova Tunneling
 
-[Network Research Library](../README.md) · [کتابخانهٔ پژوهش شبکه](../README.fa.md)
+[Censorship Bypass Library](../README.md) · [کتابخانهٔ ابزارهای دور زدن سانسور](../README.fa.md)
 
 **NovaNet 0.4.2** is the research project kept in this repository. It explores how a data connection behaves when it depends on an ongoing call. The connection can slow down or stop if the call loses media, even when ordinary messages still arrive.
 
