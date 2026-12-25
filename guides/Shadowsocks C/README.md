@@ -1,0 +1,34 @@
+# [Shadowsocks C](https://github.com/shadowsocks/shadowsocks-c)
+
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+
+**Part of an app or service**
+
+This version of Shadowsocks passes requests on to a website for you. If the computer in the middle cannot find the site’s address, a page may stay blank even after you connect.
+
+## What you need
+
+A trusted service using Shadowsocks C and a browser.
+
+## Getting started
+
+1. Ask the service administrator to confirm the C edition and provide a personal account for the supported app.
+2. Get the app from its official publisher, select the supplied account and start the connection.
+3. Choose a familiar public page with a short line of text you recognize.
+
+## Try it on your network
+
+1. Check the current connection status in your app.
+2. Open the page through your usual connection and see whether the expected text appears.
+
+## What the result means
+
+If the app connects but the page is missing, the problem could be beyond the relay or at the site. This check cannot locate it on its own.
+
+**When you finish**
+
+Close the test page and return the app to its earlier state.
+
+## Original project
+
+[Source code](https://github.com/shadowsocks/shadowsocks-c) · [Original README](https://github.com/shadowsocks/shadowsocks-c/blob/master/README.md)

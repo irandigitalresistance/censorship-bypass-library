@@ -1,21 +1,35 @@
-# Nova Tunneling
+# [Nova Tunneling](./web-tunnel/)
 
-[Censorship Bypass Library](../README.md) · [کتابخانهٔ ابزارهای دور زدن سانسور](../README.fa.md)
+[Censorship Bypass Library](../README.md#nova-tunneling) · [فارسی](./README.fa.md)
 
-**NovaNet 0.4.2** is the research project kept in this repository. It explores how a data connection behaves when it depends on an ongoing call. The connection can slow down or stop if the call loses media, even when ordinary messages still arrive.
+**Local project · NovaNet 0.4.2**
 
-[Project files](./web-tunnel/) · [Original NovaNet documentation](./NovaNet.md)
+NovaNet is our project for studying how a data connection depends on a live call. Messages may still arrive while an interruption to the call stops a transfer.
 
-The original documentation describes version 0.4.2. Paths in that document start in this folder. References to the software workspace in older setup notes refer to [web-tunnel](./web-tunnel/).
+## What you need
 
-<div dir="rtl" lang="fa">
+An approved copy of the NovaNet client and a private test profile from the person running your service. This folder contains source code and project notes. It does not include an installer or a public account.
 
-## پروژهٔ نوا
+## Getting started
 
-**نووانت نسخهٔ ۰٫۴٫۲** پروژهٔ پژوهشی این مخزن است. در این پروژه بررسی می‌شود که انتقال داده به‌واسطهٔ یک تماس زنده، با تغییر کیفیت تماس چه وضعی پیدا می‌کند. اگر جریان رسانه‌ای تماس مختل شود، انتقال داده ممکن است کند یا متوقف شود، حتی وقتی پیام‌های معمولی همچنان می‌رسند.
+1. Check the version with your administrator. The archived notes here describe 0.4.2. Use a test device and a profile issued just to you.
+2. Open the client and import that profile privately. If the source is unfamiliar, stop. A profile can give someone access to a session.
 
-[پرونده‌های پروژه](./web-tunnel/) · [مستندات اصلی نووانت به زبان انگلیسی](./NovaNet.md)
+## Try it on your network
 
-مستندات اصلی مربوط به نسخهٔ ۰٫۴٫۲ است و مسیرهای آن از همین پوشه شروع می‌شوند. منظور از پوشهٔ کاری نرم‌افزار در راهنماهای قدیمی، پوشهٔ [web-tunnel](./web-tunnel/) است.
+1. Start your approved session. Check whether the app reports a connection before you open a page.
+2. Use the browser assigned to the session to open a harmless page supplied by your administrator. Compare its heading with the one you expected.
 
-</div>
+## What the result means
+
+A connection indicator describes the session. Seeing the expected page also checks delivery. Neither confirms the privacy of a call or the behavior of another network.
+
+**When you finish**
+
+Stop the session and remove a temporary profile. Never post the profile or a screenshot of its contents.
+
+## Original project
+
+[Source code](./web-tunnel/) · [Original README](./NovaNet.md)
+
+The original notes describe version 0.4.2. Their paths start in this folder. The software workspace is the web-tunnel folder.

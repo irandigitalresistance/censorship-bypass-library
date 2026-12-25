@@ -1,0 +1,34 @@
+# [rsync](https://github.com/RsyncProject/rsync)
+
+[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md)
+
+**App or utility**
+
+You can use rsync to keep a second copy of a folder on another computer. If the connection drops, that copy may be missing your latest edits.
+
+## What you need
+
+A Linux computer, the Grsync desktop app and a shared folder on your own network where you may save files.
+
+## Getting started
+
+1. Install Grsync from your Linux software center. It gives rsync a window with buttons.
+2. Make one empty test folder on your computer and another on the shared drive. Save a small text file in the first.
+3. In Grsync choose the first folder as the source and the second as the destination. Leave all deletion options off.
+
+## Try it on your network
+
+1. Use Simulation to check that only your test file will be copied, then run the copy.
+2. Add a line to the original, save and run the copy again. Open the copy on the other computer.
+
+## What the result means
+
+If you see the new line, the second copy arrived. If it is missing, check the selected folders and access to the shared drive.
+
+**When you finish**
+
+Remove only the two test folders you created.
+
+## Original project
+
+[Source code](https://github.com/RsyncProject/rsync) · [Original README](https://github.com/RsyncProject/rsync/blob/master/README.md) · [Further reading](https://www.opbyte.it/grsync/)
