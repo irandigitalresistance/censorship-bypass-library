@@ -1,6 +1,6 @@
 # [Tor](https://gitlab.torproject.org/tpo/core/tor)
 
-[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -29,6 +29,22 @@ The first page checks whether the request came through Tor. The second checks de
 **When you finish**
 
 Close both tabs and quit Tor Browser. Keep connection details to yourself.
+
+## Technical notes
+
+### How it works
+
+Tor calls its startup sequence bootstrapping. The client contacts the network, obtains directory information about relays and builds a circuit. Application connections are streams carried over circuits. The percentage shown during bootstrap describes progress through those stages and has no fixed relationship to elapsed time.
+
+### What to check
+
+If progress is visible, note the last stage reached and the time until Tor becomes ready. Then record the result of the Tor check and the ordinary page separately. Keep relay identifiers and complete logs out of your notes.
+
+### Example
+
+Reaching 80% in 4 seconds does not predict that startup will finish in 5 seconds. If it reaches 100% and the Tor check succeeds but the example page times out, startup succeeded. Delivery to that destination remains unresolved.
+
+Technical reference · [Tor status events and bootstrap progress](https://spec.torproject.org/control-spec/replies.html)
 
 ## Original project
 

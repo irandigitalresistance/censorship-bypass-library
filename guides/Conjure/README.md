@@ -1,6 +1,6 @@
 # [Conjure](https://github.com/refraction-networking/conjure)
 
-[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -28,6 +28,22 @@ The page confirms delivery. Only the operator's record can confirm participation
 **When you finish**
 
 Close the demonstration. Keep the operator's records private and leave all network settings unchanged.
+
+## Technical notes
+
+### How it works
+
+Conjure involves a participating network operator. The research station handles registration and transport as separate events. Registration records an intended session. A later event at the station is needed to establish that the experiment actually carried data through it.
+
+### What to check
+
+For a hosted demonstration, ask for a temporary run label and three yes-or-no results from the host’s existing records. Was registration accepted, did the station observe the matching session, and did the expected content arrive? Use one time window and omit network identifiers.
+
+### Example
+
+If the page loads and registration succeeded but the host cannot match a station event, record “page available, path unconfirmed.” A cached response or a different path could produce the same browser result.
+
+Technical reference · [Refraction Networking research](https://refraction.network/)
 
 ## Original project
 

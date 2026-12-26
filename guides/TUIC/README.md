@@ -1,6 +1,6 @@
 # [TUIC](https://github.com/tuic-protocol/tuic)
 
-[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Protocol specification**
 
@@ -28,6 +28,22 @@ Seeing the text confirms that the page loaded. If the versions differ, mention t
 **When you finish**
 
 Close the page and the connection details. The specification itself needs no installation.
+
+## Technical notes
+
+### How it works
+
+TUIC describes how two implementations exchange commands over QUIC. In version 5, `Connect` requests a TCP stream and `Packet` carries UDP data. The version of the app, the TUIC protocol version and the negotiated QUIC version are three separate identifiers.
+
+### What to check
+
+Ask the operator which TUIC version each end supports. If the client reports it, note whether QUIC connected, whether the service accepted the session and whether the page returned data. Record the test page’s transport only if the service confirms it.
+
+### Example
+
+A client release called 2.1 can implement TUIC 5. A successful page test over a confirmed TCP stream establishes that one stream worked. UDP delivery remains unmeasured, even though QUIC itself uses UDP.
+
+Technical reference · [TUIC command specification](https://github.com/tuic-protocol/tuic/blob/master/SPEC.md)
 
 ## Original project
 

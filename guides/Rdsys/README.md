@@ -1,6 +1,6 @@
 # [Rdsys](https://gitlab.torproject.org/tpo/anti-censorship/rdsys)
 
-[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -29,6 +29,22 @@ A matching incident can explain a problem shared by many people. A green status 
 **When you finish**
 
 Close the page. A private note with the incident title and time is enough.
+
+## Technical notes
+
+### How it works
+
+Rdsys maintains a collection of resources, including information about Tor bridges. Separate distributors handle requests for those resources. Obtaining bridge information, reaching a bridge and building a Tor circuit are independent events. An existing user can keep using saved information while distribution is unavailable.
+
+### What to check
+
+On the public status page, identify the affected component, start time, resolution time and time zone. Compare only reports that concern the same distribution service. A missing incident record means public evidence is unavailable. An operator would need internal records to verify a particular request.
+
+### Example
+
+If an incident spans 09:10 to 09:40 UTC, a request at 09:25 overlaps it and one at 09:50 falls outside the reported window. The overlap supports a timing comparison. It cannot establish the cause of an individual failure.
+
+Technical reference · [Rdsys architecture](https://gitlab.torproject.org/tpo/anti-censorship/rdsys/-/blob/main/doc/architecture.md)
 
 ## Original project
 

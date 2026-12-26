@@ -1,6 +1,6 @@
 # [SoftEther VPN](https://github.com/SoftEtherVPN/SoftEtherVPN)
 
-[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -28,6 +28,22 @@ If only one resource opens, the office connection is carrying some traffic. The 
 **When you finish**
 
 Close both resources and disconnect the office session in Client Manager when finished.
+
+## Technical notes
+
+### How it works
+
+In the native SoftEther client, a virtual network adapter exchanges Ethernet frames with a Virtual Hub. The hub acts like a network switch. Connecting to it and obtaining usable IP settings, often through DHCP, are separate steps. The calendar and the file share can then use different application protocols.
+
+### What to check
+
+Look at the connection state and whether the virtual adapter has an address appropriate for the office. Ask support to confirm the range privately. Compare a name lookup error, a connection timeout and a file permission prompt as distinct outcomes.
+
+### Example
+
+If the calendar loads and the file server asks for credentials, both services have replied. If the adapter has only a self-assigned `169.254.x.x` address where the office expects DHCP, check address assignment first.
+
+Technical reference · [SoftEther Virtual Hub functions](https://www.softether.org/4-docs/1-manual/3/3.4)
 
 ## Original project
 

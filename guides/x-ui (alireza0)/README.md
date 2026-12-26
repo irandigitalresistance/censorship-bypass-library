@@ -1,6 +1,6 @@
 # [x-ui (alireza0)](https://github.com/alireza0/x-ui)
 
-[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Management panel**
 
@@ -28,6 +28,20 @@ An expired account or a used-up allowance can explain lost access even if the pa
 **When you finish**
 
 End the test connection and sign out of the panel without changing any limits.
+
+## Technical notes
+
+### How it works
+
+This edition of x-ui can start a validity period on first use. A fixed expiry date, a duration counted from activation and a traffic allowance answer different questions. An account can run out of time with data remaining, or run out of data before its end date.
+
+### What to check
+
+Check which expiry mode applies, the panel’s time zone and the current usage period. For a finite quota, subtract the combined upload and download from the allowance. Read the account’s own row, since the server total may include other people.
+
+### Example
+
+An account with 5 GiB allowed, 4 GiB downloaded and 1 GiB uploaded has used its full quota. A future expiry date alone would miss this cause of failure.
 
 ## Original project
 

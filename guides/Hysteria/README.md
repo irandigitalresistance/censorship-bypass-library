@@ -1,6 +1,6 @@
 # [Hysteria](https://github.com/HyNetworks/hysteria)
 
-[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -28,6 +28,22 @@ A matching size is a basic check that the transfer finished. A failed connection
 **When you finish**
 
 Delete only the temporary copy and restore the app’s original connection state.
+
+## Technical notes
+
+### How it works
+
+Hysteria 2 uses QUIC over UDP. For a TCP transfer, QUIC carries an ordered stream and can retransmit missing data. Establishing the QUIC connection, authenticating the session and completing a file transfer are separate milestones.
+
+### What to check
+
+For the same file version, record the expected bytes, the bytes actually saved and the time from the first byte to completion. Divide useful bytes by elapsed seconds to estimate application throughput. Exclude a cached copy or a resumed download from this calculation.
+
+### Example
+
+A complete 4 MiB download in 8 seconds delivers 0.5 MiB per second. A transfer that stops at 3 MiB reached 75% of the expected size. Record it as incomplete even if the session indicator stayed green.
+
+Technical reference · [Hysteria 2 protocol](https://v2.hysteria.network/docs/developers/Protocol/)
 
 ## Original project
 

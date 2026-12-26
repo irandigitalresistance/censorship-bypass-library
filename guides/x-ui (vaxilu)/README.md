@@ -1,6 +1,6 @@
 # [x-ui (vaxilu)](https://github.com/vaxilu/x-ui)
 
-[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Management panel**
 
@@ -28,6 +28,20 @@ If one server stops reporting while the other stays current, the gap may be betw
 **When you finish**
 
 Sign out without restarting either server or changing any accounts.
+
+## Technical notes
+
+### How it works
+
+In the multi-node edition of x-ui, the browser talks to a central panel. Each managed server, called a node, reports its own state to that panel. The page can reload from stored data even while one node has stopped sending updates.
+
+### What to check
+
+Compare the online indicator and load readings for two nodes over two refreshes. Use the last report time if shown. Keep the time your browser refreshed separate from the time the node supplied the data. A steady load alone is normal on an idle server.
+
+### Example
+
+If both rows reload at 10:05 but only node B has reported since 10:00, mark A’s reading as stale. A user connection through A needs its own check.
 
 ## Original project
 

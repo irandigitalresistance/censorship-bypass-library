@@ -1,6 +1,6 @@
 # [Kubo](https://github.com/ipfs/kubo)
 
-[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -27,6 +27,22 @@ If the picture opens, this computer could retrieve it. Seeing connected peers al
 **When you finish**
 
 Quit IPFS Desktop from its menu and delete the test download if you no longer need it.
+
+## Technical notes
+
+### How it works
+
+Kubo retrieves IPFS content by a content identifier (`CID`). A file can be split into blocks linked by a root block. The CID identifies that structure and lets Kubo check the blocks it receives. The same file can have different root CIDs when prepared with different chunking settings.
+
+### What to check
+
+Check whether the publisher’s identifier refers to a file or a directory and whether the download actually finished. A local block cache can satisfy some or all of a request. Do not compare the text of the CID directly with a plain file checksum.
+
+### Example
+
+Finding the root block and seeing a filename proves that some metadata was available. If a required image block remains unavailable, the file can still be incomplete. A successful local reopen leaves current peer availability unknown.
+
+Technical reference · [IPFS content identifiers](https://docs.ipfs.tech/concepts/content-addressing/)
 
 ## Original project
 

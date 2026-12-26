@@ -1,6 +1,6 @@
 # [NaïveProxy](https://github.com/klzgrad/naiveproxy)
 
-[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -27,6 +27,22 @@ A matching request and a loaded page show the whole trip succeeded. A page alone
 **When you finish**
 
 Disconnect the test profile and return to the profile you used before.
+
+## Technical notes
+
+### How it works
+
+NaïveProxy uses HTTP `CONNECT` to ask a proxy for a two-way stream. That request has its own HTTP response. For an HTTPS website the browser then negotiates a separate TLS session with the destination through the stream. The page has a second HTTP result.
+
+### What to check
+
+If your approved app exposes status codes, identify which component issued each one. Distinguish the proxy’s reply from the site’s reply in the browser. Note only the stage and number. Keep the profile, authorization headers and request log private.
+
+### Example
+
+A `407` response to `CONNECT` means the proxy requested authentication. A successful `CONNECT` followed by `404` from the expected website shows that the website answered but could not provide that page. These results call for different support checks.
+
+Technical reference · [HTTP methods and status codes (RFC 9110)](https://www.rfc-editor.org/rfc/rfc9110.html)
 
 ## Original project
 

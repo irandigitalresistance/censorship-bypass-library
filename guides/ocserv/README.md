@@ -1,6 +1,6 @@
 # [ocserv](https://gitlab.com/openconnect/ocserv)
 
-[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -27,6 +27,22 @@ A connected session shows that the service accepted you. Loading the internal pa
 **When you finish**
 
 Disconnect. If you need help, give support the time and which of the two checks failed, without sending your password.
+
+## Technical notes
+
+### How it works
+
+After authentication, ocserv can assign a VPN address and provide routes to the client. The host network must still forward packets to the internal service and carry replies back. The administrator’s `occtl` tool can show active sessions. An active session establishes only part of that path.
+
+### What to check
+
+Ask the administrator to confirm the test session’s start time, whether an address was assigned and whether the expected route was provided. If accounting is available, compare traffic in both directions during one refresh. Ask for a summary without names, addresses or session IDs.
+
+### Example
+
+If the client shows a connection but the server has no corresponding session, first compare the selected gateway and time window. If the session is present and the expected page returns `403`, the web service replied with an access decision.
+
+Technical reference · [ocserv session and network handling](https://ocserv.gitlab.io/www/manual.html)
 
 ## Original project
 

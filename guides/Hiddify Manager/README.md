@@ -1,6 +1,6 @@
 # [Hiddify Manager](https://github.com/hiddify/Hiddify-Manager)
 
-[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Management panel**
 
@@ -28,6 +28,20 @@ If only the user page loads, the account service is reachable. The app’s conne
 **When you finish**
 
 Close the private page and return the app to its previous connection state.
+
+## Technical notes
+
+### How it works
+
+Hiddify Manager generates a personal web page and a set of connection settings. The browser retrieves the page using HTTPS. The app keeps its own copy of the imported settings and may contact a different server when you press Connect.
+
+### What to check
+
+Compare the account’s remaining time and traffic on the user page with the last successful update in the app. Then distinguish a failure to import settings from a timeout while starting the session. Keep the QR code and personal page address private.
+
+### Example
+
+If the page shows a renewal today but the app last updated yesterday, the two views reflect different moments. Check whether the app accepted the latest update before treating a timeout as a network failure.
 
 ## Original project
 

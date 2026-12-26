@@ -1,6 +1,6 @@
 # [I2P](https://github.com/i2p/i2p.i2p)
 
-[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -30,6 +30,22 @@ Active peers show contact with other devices. Seeing the expected page confirms 
 **When you finish**
 
 Close the page and console. If you started I2P only for this check, use the application's shutdown option.
+
+## Technical notes
+
+### How it works
+
+I2P builds temporary, one-way paths called tunnels. Your router uses outbound tunnels to send messages and inbound tunnels to receive them. To reach a particular destination, it also needs current information about that destination’s inbound tunnels, published in a record called a `LeaseSet`.
+
+### What to check
+
+Read the local router console in stages. Check whether peers are visible, whether the application has usable tunnels in both directions and whether a destination lookup error appears. Record counts and error categories only. A peer count measures neighboring routers.
+
+### Example
+
+A router can list 12 peers yet have no ready outbound tunnel for the browser. If both directions are ready and only one destination lookup expires, the evidence concerns that destination during the test.
+
+Technical reference · [I2P tunnel routing](https://i2p.net/en/docs/overview/tunnel-routing/)
 
 ## Original project
 

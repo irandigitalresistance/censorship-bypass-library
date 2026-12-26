@@ -1,6 +1,6 @@
 # [Ouinet](https://gitlab.com/equalitie/ouinet)
 
-[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -29,6 +29,20 @@ A cache count above zero means saved material contributed to the page. A direct 
 **When you finish**
 
 Close the tab and return to Personal mode. Clearing local copies cannot recall material already shared.
+
+## Technical notes
+
+### How it works
+
+Ouinet treats a web page as a collection of resources. A service called an injector can retrieve and sign public content. Other devices can supply cached copies that the client can verify. A distributed lookup helps find those copies. A valid signature alone cannot establish that the copy is the newest edition.
+
+### What to check
+
+In Ceno’s page details, read the resource counts for the website, Ceno network and Ceno cache. Keep these separate from bytes transferred. A small icon and a large video can each contribute one resource. Avoid collecting the page URLs.
+
+### Example
+
+If the counts are 1, 2 and 7 respectively, seven of ten reported resources came from cache. That is 70% by count. It gives no percentage for bytes and does not tell you which source supplied the article text.
 
 ## Original project
 

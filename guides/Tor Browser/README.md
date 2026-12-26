@@ -1,6 +1,6 @@
 # [Tor Browser](https://gitlab.torproject.org/tpo/applications/tor-browser)
 
-[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -29,6 +29,22 @@ If the check page confirms Tor but the article asks for an extra check, the brow
 **When you finish**
 
 Close Tor Browser when you finish. Other browsers on your device keep their own connections.
+
+## Technical notes
+
+### How it works
+
+Tor Browser separates traffic according to the top-level site in the address bar. Different sites can use different Tor circuits even in the same window. Each site also decides which requests to accept, and an embedded image or script may depend on another service.
+
+### What to check
+
+Compare three outcomes in the same session. Did the Tor check succeed, did the article’s main document arrive, and did the embedded content load? If a site shows a challenge or a status code, record that message without cookies, addresses or circuit details.
+
+### Example
+
+A successful Tor check followed by `HTTP 429` on the article means the responding service applied a rate limit. Other visitors may share the same exit address. The response alone cannot establish which rate-limit rule applied.
+
+Technical reference · [Site isolation in Tor Browser](https://support.torproject.org/tor-browser/features/managing-identities/)
 
 ## Original project
 

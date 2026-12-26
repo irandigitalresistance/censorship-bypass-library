@@ -1,6 +1,6 @@
 # [Snowflake](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/snowflake)
 
-[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -30,6 +30,22 @@ Two page loads show the session worked at those two moments. A pause could come 
 **When you finish**
 
 Close the browser and leave the original settings in place.
+
+## Technical notes
+
+### How it works
+
+Snowflake uses a broker to introduce a client to a volunteer proxy. They establish a WebRTC connection, and the proxy relays data toward a Tor bridge. The broker coordinates matching. The volunteer connection can change during a session, and the browser may stay open throughout.
+
+### What to check
+
+If status information is available, distinguish waiting for a match, establishing the WebRTC connection and Tor becoming ready. Compare the time of any reconnect indication with the delay before the second article appeared. Do not collect volunteer addresses or connection descriptions.
+
+### Example
+
+If the second page takes 12 seconds and the app shows a reconnect for 8 of them, those intervals overlap. The overlap is evidence of a disruption during the request. It cannot tell you whether the volunteer left or another part of the path failed.
+
+Technical reference · [Snowflake components](https://support.torproject.org/anti-censorship/what-is-snowflake/)
 
 ## Original project
 

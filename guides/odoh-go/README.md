@@ -1,6 +1,6 @@
 # [odoh-go](https://github.com/cloudflare/odoh-go)
 
-[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Archived library**
 
@@ -27,6 +27,22 @@ A matching address shows that this example completed. If the demo only shows an 
 **When you finish**
 
 Close the demonstration. Leave the archived code out of your everyday network settings.
+
+## Technical notes
+
+### How it works
+
+In Oblivious DNS over HTTPS, the client encrypts a DNS question for a target resolver and sends it through a proxy. The proxy sees the client connection. The target reads the question and sees a connection from the proxy. This separation depends on the two services keeping their information apart.
+
+### What to check
+
+In the existing demonstration, identify the library version, the proxy’s HTTP status, whether the client could open the encrypted reply and the DNS result inside it. The archived odoh-go README describes an early protocol version. Check compatibility before comparing it with later implementations.
+
+### Example
+
+An `HTTP 200` response followed by a client decoding error leaves the DNS answer unknown. A successfully decoded `NXDOMAIN` is a completed exchange reporting that the name was absent. Neither outcome proves that the two operators are independent.
+
+Technical reference · [Oblivious DNS over HTTPS (RFC 9230)](https://www.rfc-editor.org/rfc/rfc9230.html)
 
 ## Original project
 

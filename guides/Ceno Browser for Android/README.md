@@ -1,6 +1,6 @@
 # [Ceno Browser for Android](https://gitlab.com/ceno-app/ceno-android)
 
-[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -29,6 +29,22 @@ A matching page shows that you could read it in Ceno. It does not tell you wheth
 **When you finish**
 
 Close both tabs. Leave your usual browser as the default.
+
+## Technical notes
+
+### How it works
+
+Ceno can assemble a public page from several sources. The main HTML document describes the article, while images, style sheets and scripts usually arrive as separate resources. Shared copies can have different ages. Public browsing can also make requested addresses and cached content available to other people.
+
+### What to check
+
+For the same public article, compare the edition date, a sentence that changed and one picture in both browsers. Check the source indicators in Ceno. If the article varies by language, sign-in or region, the two views may already differ at the publisher.
+
+### Example
+
+A current headline with yesterday’s picture can result from two resources being refreshed at different times. If both browsers show the older picture, you have less reason to attribute it to Ceno’s cache alone.
+
+Technical reference · [Ceno public and personal browsing](https://ceno.app/user-manual/en/public-or-personal.html)
 
 ## Original project
 

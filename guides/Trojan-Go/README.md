@@ -1,6 +1,6 @@
 # [Trojan-Go](https://github.com/p4gefau1t/trojan-go)
 
-[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -28,6 +28,20 @@ Both pages stopping together is consistent with a shared interruption. A problem
 **When you finish**
 
 Close both tabs and end the test connection.
+
+## Technical notes
+
+### How it works
+
+Trojan-Go can multiplex several logical streams over one underlying connection. When that feature is active, each stream carries its own data, but a reset of the shared connection can interrupt every stream using it. A browser tab can itself use several streams.
+
+### What to check
+
+Use the session details already available in the app to check whether multiplexing was active. Compare each tab’s first stall with the time of any reconnect event. If the app does not show which connection carried a request, leave that association unknown.
+
+### Example
+
+Two tabs stalling together just before a reconnect suggest a shared interruption. One tab returning `HTTP 404` while the other completes shows that a web server answered the first request. The status code concerns the requested resource.
 
 ## Original project
 

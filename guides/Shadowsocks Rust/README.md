@@ -1,6 +1,6 @@
 # [Shadowsocks Rust](https://github.com/shadowsocks/shadowsocks-rust)
 
-[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -28,6 +28,22 @@ Clear text and broken audio show that the two activities had different results. 
 **When you finish**
 
 End the test and disconnect. Remove any temporary microphone permission.
+
+## Technical notes
+
+### How it works
+
+The Rust implementation can relay TCP streams and UDP datagrams. TCP delivers bytes in order and retries lost data. A real-time audio app using UDP may play the next sound before a late packet arrives. Some audio tests use TCP instead, so identify the actual transport first.
+
+### What to check
+
+If the call statistics are available, compare packets received, packets lost and jitter over the same interval. Jitter describes variation in arrival timing. In WebRTC statistics `jitter` is in seconds, although many apps display milliseconds.
+
+### Example
+
+With 980 packets received and 20 lost over one interval, estimated loss is 20 out of 1,000, or 2%. A `jitter` value of 0.030 seconds is 30 ms. Neither number locates the loss along the path.
+
+Technical reference · [WebRTC statistics and units](https://www.w3.org/TR/webrtc-stats/)
 
 ## Original project
 

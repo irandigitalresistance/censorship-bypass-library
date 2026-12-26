@@ -1,6 +1,6 @@
 # [OpenConnect](https://gitlab.com/openconnect/openconnect)
 
-[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -27,6 +27,22 @@ Reaching the internal sign-in page shows the network path works. Your account ma
 **When you finish**
 
 Sign out of the site and disconnect the work or campus connection.
+
+## Technical notes
+
+### How it works
+
+In OpenConnect’s AnyConnect-compatible mode, the client authenticates over HTTPS and receives a session cookie. It uses that credential to establish the VPN. A TLS channel can carry the traffic, and a separate DTLS channel over UDP may also become available. Other supported VPN protocols have different stages.
+
+### What to check
+
+Check the client’s summary for successful authentication, address assignment and the active channel. Then compare the office name lookup with the web page response. Keep session cookies, login links and client logs private. A cookie can grant access to an active session.
+
+### Example
+
+A DTLS warning followed by an active TLS tunnel and a fresh internal page shows that the session still carried data. If the page requests a separate sign-in, that prompt belongs to the web application.
+
+Technical reference · [OpenConnect client manual](https://www.infradead.org/openconnect/manual.html)
 
 ## Original project
 

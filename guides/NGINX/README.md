@@ -1,6 +1,6 @@
 # [NGINX](https://github.com/nginx/nginx)
 
-[Censorship Bypass Library](../../README.md#web-connections) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#web-connections) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -27,6 +27,22 @@ If the fixed page loads but the search fails, the search service or its connecti
 **When you finish**
 
 Close the browser window. You do not need to restart or change the web server.
+
+## Technical notes
+
+### How it works
+
+NGINX can read a static file from disk and send a search request to an upstream application. In an access log, `$status` is the response sent to the browser. `$upstream_status` describes the upstream result, and `$upstream_response_time` tracks time spent receiving that response in seconds.
+
+### What to check
+
+If the site already records these fields, ask the operator for the test’s status and timing values only. Compare them with `$request_time`, which covers the wider request. A dash in an upstream field is common for a local file. Multiple values can reflect retries.
+
+### Example
+
+A search that took 2.4 seconds with 2.2 seconds upstream spent most of its recorded time on the application side. The remaining 0.2 seconds can include client transfer time. It cannot be attributed entirely to NGINX processing.
+
+Technical reference · [NGINX upstream variables](https://nginx.org/en/docs/http/ngx_http_upstream_module.html)
 
 ## Original project
 

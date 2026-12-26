@@ -1,6 +1,6 @@
 # [AmneziaWG Go](https://github.com/amnezia-vpn/amneziawg-go)
 
-[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -28,6 +28,20 @@ A connection without the expected page may indicate a problem reaching that part
 **When you finish**
 
 Close the page and restore the connection to its previous state.
+
+## Technical notes
+
+### How it works
+
+AmneziaWG Go runs the network interface inside a user-space process. The app first reads the profile, then creates a virtual interface and tries to establish a session with its peer. Different releases can recognize different profile fields. A successful import only confirms that the local app accepted the file.
+
+### What to check
+
+Compare the app version and supported profile generation with the owner’s records. If available, check for an import error, a recent handshake and a change in received bytes during the page request. Never paste the profile or its keys into a report.
+
+### Example
+
+An “unknown field” error during import occurs before the peer can reply. A recent handshake followed by a page name lookup error places the problem later, at the stage where the device needs the internal site’s address.
 
 ## Original project
 

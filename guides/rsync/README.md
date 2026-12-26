@@ -1,6 +1,6 @@
 # [rsync](https://github.com/RsyncProject/rsync)
 
-[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -28,6 +28,22 @@ If you see the new line, the second copy arrived. If it is missing, check the se
 **When you finish**
 
 Remove only the two test folders you created.
+
+## Technical notes
+
+### How it works
+
+By default, rsync uses file size and modification time to decide which files need updating. For a remote rsync transfer it can reuse matching blocks. A shared drive mounted as a local folder usually looks like a local copy to rsync, which defaults to copying changed files in full.
+
+### What to check
+
+Compare the source and destination sizes, modification times and final line. If Grsync shows statistics, distinguish file length from `Literal data` (new content sent) and `Matched data` (content reused). The preview calculates proposed changes without copying data.
+
+### Example
+
+Adding one line to a 10 MiB file on a mounted drive can cause the whole file to be copied again. A successful second run with zero files transferred can be normal when nothing else changed.
+
+Technical reference · [rsync transfer statistics](https://download.samba.org/pub/rsync/rsync.1)
 
 ## Original project
 

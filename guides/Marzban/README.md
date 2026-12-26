@@ -1,6 +1,6 @@
 # [Marzban](https://github.com/Gozargah/Marzban)
 
-[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Management panel**
 
@@ -28,6 +28,20 @@ If the page loads but the update fails, saved settings may still work. The app�
 **When you finish**
 
 End the test connection and close the private account page without sharing the link.
+
+## Technical notes
+
+### How it works
+
+A Marzban subscription is a document containing connection profiles. The app fetches it over HTTP, reads its format and saves usable entries. It can keep using an older entry if the latest refresh fails. Account expiry and data allowance are separate checks on the service.
+
+### What to check
+
+Compare the last successful import time, the number of profiles the app accepted and the result of connecting with the selected entry. If the app shows an HTTP status, record only the number. The subscription URL can grant account access.
+
+### Example
+
+An `HTTP 200` response followed by “no valid profiles” means the server returned a response but the app could not use its contents. Check the subscription format with the owner before diagnosing the connection itself.
 
 ## Original project
 

@@ -1,6 +1,6 @@
 # [Stubby](https://github.com/getdnsapi/stubby)
 
-[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -28,6 +28,22 @@ A matching error points to a problem while finding the address. A page that open
 **When you finish**
 
 Close the logs without sharing them and leave your original profile selected.
+
+## Technical notes
+
+### How it works
+
+Stubby acts as a local DNS client. With a strict DNS-over-TLS profile, it opens a TCP connection to the resolver, negotiates TLS and checks the resolver’s identity before accepting answers. A single authenticated connection can carry several lookups.
+
+### What to check
+
+In Stubby Manager’s existing logs, compare the time of the browser failure with a connection timeout, certificate error or DNS response. Check whether the active profile requires authentication. A reused connection may have completed its handshake well before the lookup.
+
+### Example
+
+A certificate validity error can come from an incorrect device clock or an expired certificate. Check the displayed date and time and ask the operator to verify the certificate. Keep validation enabled. An `NXDOMAIN` reply occurs later, after a DNS service has answered.
+
+Technical reference · [DNS privacy profiles (RFC 8310)](https://www.rfc-editor.org/rfc/rfc8310.html)
 
 ## Original project
 

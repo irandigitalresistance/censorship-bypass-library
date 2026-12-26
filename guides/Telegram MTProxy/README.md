@@ -1,6 +1,6 @@
 # [Telegram MTProxy](https://github.com/TelegramMessenger/MTProxy)
 
-[Censorship Bypass Library](../../README.md#messaging) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#messaging) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -30,6 +30,22 @@ The new note confirms that the two devices synced. A delay can come from either 
 **When you finish**
 
 Remove the test note from Saved Messages and close the chat.
+
+## Technical notes
+
+### How it works
+
+MTProxy carries Telegram’s MTProto traffic. Saved Messages is a cloud chat. When you add a note, one device submits it and a second logged-in device receives an update or fetches it later. The two devices can use different connections.
+
+### What to check
+
+Keep both apps visible and use a single stopwatch to measure when the new note appears on each. Check the proxy indicator on each device separately. Compare the chat contents directly because notification delivery has its own delay.
+
+### Example
+
+If the second device shows the note after 4 seconds but its notification appears after 25 seconds, the extra 21 seconds occurred after the note was visible. The 4 seconds include server processing and both devices’ connections.
+
+Technical reference · [Telegram Saved Messages](https://telegram.org/blog/new-saved-messages-and-9-more)
 
 ## Original project
 

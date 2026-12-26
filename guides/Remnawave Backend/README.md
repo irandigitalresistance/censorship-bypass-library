@@ -1,6 +1,6 @@
 # [Remnawave Backend](https://github.com/remnawave/backend)
 
-[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -28,6 +28,22 @@ A completed transfer with an unchanged report may reflect a reporting delay. A s
 **When you finish**
 
 Delete the test download and sign out of the dashboard.
+
+## Technical notes
+
+### How it works
+
+Remnawave separates the backend that keeps user records from the nodes that handle connections. A node can finish a transfer before the backend displays the usage. A user total may also include traffic from other nodes.
+
+### What to check
+
+Match the test account and node to the same time window. Record when the download finished and when the first higher total appeared. Check the node status between readings. Polling frequency limits how precisely you can measure the delay.
+
+### Example
+
+If a file finishes at 10:00:00 and the total first rises at 10:00:30, you observed a 30-second gap. With one check every 30 seconds, the update could have arrived anywhere in that interval.
+
+Technical reference · [Remnawave node component](https://github.com/remnawave/node)
 
 ## Original project
 

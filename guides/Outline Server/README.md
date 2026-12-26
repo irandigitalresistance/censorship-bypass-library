@@ -1,6 +1,6 @@
 # [Outline Server](https://github.com/OutlineFoundation/outline-server)
 
-[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -29,6 +29,22 @@ This checks ordinary web access during the session. A rejected invitation and a 
 **When you finish**
 
 Disconnect in Outline. Keep the invitation private and remove it from any borrowed device.
+
+## Technical notes
+
+### How it works
+
+Outline Server has a management API for access keys and a separate service, `outline-ss-server`, for traffic. The Manager uses the API. The client stores an invitation locally and uses its connection details when starting a session. An entry can remain visible after the operator has revoked access.
+
+### What to check
+
+Ask the owner to confirm that the test key is still active and within any data limit. Compare that with the client’s connection status and a fresh page response. Keep the access key, invitation link and management address private.
+
+### Example
+
+If Manager can list keys but the client cannot load the test page, you have verified the management service. If a valid client session still works during a Manager outage, record the two results separately. The services can fail independently.
+
+Technical reference · [Outline Server management component](https://github.com/OutlineFoundation/outline-server/tree/master/src/shadowbox)
 
 ## Original project
 

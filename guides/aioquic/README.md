@@ -1,6 +1,6 @@
 # [aioquic](https://github.com/aiortc/aioquic)
 
-[Censorship Bypass Library](../../README.md#web-connections) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#web-connections) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -27,6 +27,22 @@ Matching text confirms delivery in both apps. The browser may have used a differ
 **When you finish**
 
 Close the sample and discard any saved copy of the test reply.
+
+## Technical notes
+
+### How it works
+
+In an HTTP/3 app built with aioquic, `HandshakeCompleted` marks the end of the QUIC handshake. The HTTP/3 layer reports `HeadersReceived` for response fields and `DataReceived` for body chunks. Several requests can share one connection, so each stream has its own `stream_id`.
+
+### What to check
+
+If the developer provides an event view, follow a single stream. Read the final response status, add the lengths of its data chunks and look for `stream_ended`. A response with no body can end with its headers. These event names apply to the library API.
+
+### Example
+
+For a 1,024-byte uncompressed sample, two chunks of 700 and 324 bytes with the end flag on the second match the expected size. A handshake and one 700-byte chunk alone leave completion unconfirmed.
+
+Technical reference · [aioquic HTTP/3 events](https://aioquic.readthedocs.io/en/latest/h3.html)
 
 ## Original project
 

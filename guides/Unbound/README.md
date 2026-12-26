@@ -1,6 +1,6 @@
 # [Unbound](https://github.com/NLnetLabs/unbound)
 
-[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -27,6 +27,22 @@ A local answer shows that the router responded. A quicker repeat can be consiste
 **When you finish**
 
 Sign out of the router. There is no need to save changes or clear its memory.
+
+## Technical notes
+
+### How it works
+
+Unbound can answer from a local DNS cache or obtain a new answer. Each record has a lifetime called `TTL`, measured in seconds. Prefetching can refresh a record early. When serving expired data is enabled, Unbound may return an older answer while it tries to refresh it.
+
+### What to check
+
+In pfSense compare the same name and record type in the `127.0.0.1` row. This is the router querying its own resolver. Compare answer, response time and remaining TTL if displayed. Leave the cache intact so other users keep their current service.
+
+### Example
+
+A first lookup of 85 ms and a second of 2 ms with the same answer and a lower TTL are consistent with reuse. A faster second response alone cannot establish where caching happened or whether the upstream resolver is currently reachable.
+
+Technical reference · [Unbound cache behavior after expiry](https://unbound.docs.nlnetlabs.nl/en/latest/topics/core/serve-stale.html)
 
 ## Original project
 

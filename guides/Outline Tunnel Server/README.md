@@ -1,6 +1,6 @@
 # [Outline Tunnel Server](https://github.com/OutlineFoundation/tunnel-server)
 
-[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -30,6 +30,22 @@ A recent page is evidence of a working transfer. If only the client shows a conn
 **When you finish**
 
 Return Outline Client to its original state and close the test page.
+
+## Technical notes
+
+### How it works
+
+Outline’s `outline-ss-server` relays traffic and can publish measurements to Prometheus. Multiple users can share one listening port. A connection count for that port can therefore include unrelated activity. A cumulative byte counter measures volume over the lifetime of a process.
+
+### What to check
+
+If the operator already collects metrics, compare two samples of the same byte counter with identical labels and direction. Ask whether the service restarted between them. Use a test account total if available and leave access keys and raw labels private.
+
+### Example
+
+A counter rising from 8 to 11 MiB over 6 seconds averaged 0.5 MiB per second across the measured traffic. A fall from 11 to 1 after a restart starts a new measurement interval.
+
+Technical reference · [Prometheus counters and gauges](https://prometheus.io/docs/concepts/metric_types/)
 
 ## Original project
 

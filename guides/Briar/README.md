@@ -1,6 +1,6 @@
 # [Briar](https://code.briarproject.org/briar/briar)
 
-[Censorship Bypass Library](../../README.md#messaging) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#messaging) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -29,6 +29,22 @@ Two different messages arriving confirm two-way delivery. If mobile data or anot
 **When you finish**
 
 Delete the test conversation if you both want to. Keep your account password somewhere safe.
+
+## Technical notes
+
+### How it works
+
+Briar synchronizes messages between contacts. Nearby devices can exchange data over Bluetooth or Wi-Fi, and internet communication can use Tor. An optional Briar Mailbox can hold messages when contacts are online at different times. Several paths can be available during the same conversation.
+
+### What to check
+
+For the two-way test, note when each message first appeared on the receiving phone, whether both apps were open and whether a mailbox was involved. Use elapsed times on one clock where possible. Record availability of each connection separately from evidence of actual use.
+
+### Example
+
+If the first word arrives after 3 seconds and the reply reaches the sender after another 12, the full exchange took 15 seconds including typing time. Two nearby phones sharing Wi-Fi could still have used another available connection.
+
+Technical reference · [How Briar synchronizes messages](https://briarproject.org/how-it-works/)
 
 ## Original project
 

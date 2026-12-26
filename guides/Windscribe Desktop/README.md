@@ -1,6 +1,6 @@
 # [Windscribe Desktop](https://github.com/Windscribe/Desktop-App)
 
-[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -29,6 +29,22 @@ If the first page loads and the second does not, try the same second page again 
 **When you finish**
 
 Use the power button to disconnect and confirm that the app returns to its disconnected state.
+
+## Technical notes
+
+### How it works
+
+Windscribe Desktop handles account sign-in, a VPN connection and a local firewall as separate functions. The firewall can intentionally stop traffic when the VPN disconnects. Split tunneling rules can also give different apps different routes, so two windows on the same computer may see different results.
+
+### What to check
+
+Read the connection state, current protocol, firewall indicator and whether the browser falls within the VPN’s existing scope. Keep the protections unchanged. If testing outside the VPN would expose sensitive activity, use only observations from the connected session.
+
+### Example
+
+If the VPN reports “reconnecting” and the firewall stays on while a page pauses, the pause is consistent with the local protection. If the page then resumes, note the length of the gap. This does not identify what caused the initial disconnect.
+
+Technical reference · [Windscribe firewall behavior](https://windscribe.com/features/firewall/)
 
 ## Original project
 

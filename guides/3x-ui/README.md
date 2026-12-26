@@ -1,6 +1,6 @@
 # [3x-ui](https://github.com/MHSanaei/3x-ui)
 
-[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#management-panels) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Management panel**
 
@@ -28,6 +28,20 @@ A fresh page and a higher total are consistent with traffic passing through the 
 **When you finish**
 
 Close the page, end any connection you started and sign out of the panel.
+
+## Technical notes
+
+### How it works
+
+3x-ui counts traffic at several levels. An inbound is the entry point that can serve many clients. Its total includes other accounts. The client counter covers one account, including all devices sharing it. If the panel reports MiB, each unit is 1,048,576 bytes.
+
+### What to check
+
+Read the same client’s upload and download counters before and after the test. Wait for a fresh sample, then subtract each starting value from its ending value. If either counter fell, check for a quota reset before calculating usage.
+
+### Example
+
+A rise from 12 to 15 MiB downloaded and from 1 to 1.5 MiB uploaded gives 3.5 MiB of recorded traffic. Background requests can contribute, so the page itself may be smaller.
 
 ## Original project
 

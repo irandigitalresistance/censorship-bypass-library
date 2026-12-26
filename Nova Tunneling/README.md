@@ -1,6 +1,6 @@
 # [Nova Tunneling](./web-tunnel/)
 
-[Censorship Bypass Library](../README.md#nova-tunneling) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../README.md#nova-tunneling) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Local project · NovaNet 0.4.2**
 
@@ -27,6 +27,22 @@ A connection indicator describes the session. Seeing the expected page also chec
 **When you finish**
 
 Stop the session and remove a temporary profile. Never post the profile or a screenshot of its contents.
+
+## Technical notes
+
+### How it works
+
+In NovaNet’s V2 code, the call carries a shared data channel. The multiplexer gives each TCP stream a number so several transfers can use that channel. A `tcp-open` message requests a stream. The remote service still has to reach the destination and return data.
+
+### What to check
+
+If the test build exposes events, line up the channel state, the first data received on the test stream and the close reason. Use elapsed times and a temporary label. Leave room names, addresses and profiles out of your notes.
+
+### Example
+
+If stream 1 closes while stream 3 keeps receiving data, the shared channel still works for one transfer. If both end with the same transport close event, investigate the shared session first.
+
+Technical reference · [NovaNet V2 stream handling](./web-tunnel/shared/src/mux-v2.ts)
 
 ## Original project
 

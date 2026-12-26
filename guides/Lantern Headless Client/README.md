@@ -1,6 +1,6 @@
 # [Lantern Headless Client](https://github.com/getlantern/lantern-headless-client)
 
-[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -28,6 +28,20 @@ One working page suggests a problem specific to the other site. If both fail, th
 **When you finish**
 
 Close the two tabs. Leave the background service as you found it.
+
+## Technical notes
+
+### How it works
+
+The headless client runs a background process with separate local HTTP and SOCKS listeners. A listener is a place on the computer where the browser can hand off requests. The client can assign new local port numbers on startup. A ready listener only establishes that the local process started.
+
+### What to check
+
+Ask the operator to compare the browser’s expected listener type and port with the latest startup report. Then identify whether the error happened while reaching the local listener or while waiting for the remote page. Keep the report itself private.
+
+### Example
+
+A local `connection refused` immediately after a restart is consistent with a browser still referring to an old port. If the client accepts the request and later reports a timeout, the local handoff already worked.
 
 ## Original project
 

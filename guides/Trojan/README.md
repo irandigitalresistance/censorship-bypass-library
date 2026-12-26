@@ -1,6 +1,6 @@
 # [Trojan](https://github.com/trojan-gfw/trojan)
 
-[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -28,6 +28,22 @@ An identity warning means the app cannot confirm who is answering. The warning a
 **When you finish**
 
 Disconnect after the check. If you saw a warning, ask the service owner to check it before reconnecting.
+
+## Technical notes
+
+### How it works
+
+An HTTPS page reached through a TLS-based Trojan service can involve two certificate checks. The client verifies the service when establishing its outer TLS session. The browser separately verifies the website inside that connection. Each check uses the expected service name, a trusted certificate chain and the device clock.
+
+### What to check
+
+Identify which app raised the warning and whether it appeared before or after the browser requested the page. Record the error category, such as a name mismatch or expired certificate. Stop at the warning and keep verification enabled.
+
+### Example
+
+A service name mismatch in the client before the browser opens points to the outer session. An expiry warning in the browser for the requested site concerns the website connection. Report the stage to the appropriate operator.
+
+Technical reference · [Service identity in TLS (RFC 9525)](https://www.rfc-editor.org/rfc/rfc9525.html)
 
 ## Original project
 

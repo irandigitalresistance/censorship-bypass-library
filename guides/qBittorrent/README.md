@@ -1,6 +1,6 @@
 # [qBittorrent](https://github.com/qbittorrent/qBittorrent)
 
-[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#shared-and-offline-content) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -29,6 +29,22 @@ Complete means the pieces passed the transfer checks. It does not guarantee that
 **When you finish**
 
 Pause the test item and remove it from the list. Keep the downloaded files unless you meant to discard them.
+
+## Technical notes
+
+### How it works
+
+qBittorrent uses libtorrent to fetch and verify pieces. In a version 1 torrent, the publisher’s metadata lists a hash for each piece. A connected peer can offer just a subset of pieces. A seed has the entire torrent, although several partial peers together can also provide a complete copy.
+
+### What to check
+
+Compare progress, connected seeds, availability and the transfer’s error message. A disk write error calls for checking storage. If peers are connected but none offers a required piece, a faster connection alone cannot finish the transfer.
+
+### Example
+
+If 99 of 100 equal pieces have been verified and every connected peer lacks the same last piece, progress can stay at 99%. A matching piece hash confirms consistency with the torrent metadata. It says nothing about whether a downloaded program is trustworthy.
+
+Technical reference · [BitTorrent version 1 (BEP 3)](https://www.bittorrent.org/beps/bep_0003.html)
 
 ## Original project
 

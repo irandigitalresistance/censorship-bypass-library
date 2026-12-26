@@ -1,6 +1,6 @@
 # [OpenVPN 3 Core](https://github.com/OpenVPN/openvpn3)
 
-[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -30,6 +30,22 @@ The app status and the page check tell you different things. If the app warns ab
 **When you finish**
 
 Close the page and disconnect if you started the session for this check.
+
+## Technical notes
+
+### How it works
+
+OpenVPN 3 Core is a C++ library. It reports events to the app that owns the window and asks the operating system to prepare a virtual network interface. An app may translate several distinct events into the same short warning.
+
+### What to check
+
+Where the app exposes event names, look for `RESOLVE` (finding the server), `CONNECTING` (starting the connection), `ASSIGN_IP` (assigning an address) and `CONNECTED`. Record the last stage reached and the first failure. Some platforms omit intermediate events.
+
+### Example
+
+`TUN_SETUP_FAILED` after `ASSIGN_IP` directs attention to local interface setup, such as a missing system permission. `AUTH_FAILED` describes a different stage. The first failure event is especially useful when the app’s summary just says “disconnected.”
+
+Technical reference · [OpenVPN 3 client event definitions](https://github.com/OpenVPN/openvpn3/blob/master/openvpn/client/clievent.hpp)
 
 ## Original project
 

@@ -1,6 +1,6 @@
 # [Xray-core](https://github.com/XTLS/Xray-core)
 
-[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#proxies) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -28,6 +28,22 @@ Seeing the change confirms that the browser received recent content. The app’s
 **When you finish**
 
 Close the page and restore the app’s original connection state.
+
+## Technical notes
+
+### How it works
+
+Xray-core accepts an application connection on an inbound, applies routing rules and hands it to an outbound. The access log can show which connection the core accepted. The error log describes problems during processing. A browser can make separate connections for the article, images and scripts.
+
+### What to check
+
+If your app exposes these logs, compare the time of the page reload with the inbound and outbound labels and the first error that follows. Keep addresses and account identifiers out of shared notes. Logging can be disabled, so an empty log is inconclusive.
+
+### Example
+
+An accepted connection followed by a matching `dial timeout` means the core received the request and a later connection attempt timed out. The acceptance line alone cannot confirm that any headline arrived.
+
+Technical reference · [Xray access and error logs](https://xtls.github.io/en/config/log.html)
 
 ## Original project
 

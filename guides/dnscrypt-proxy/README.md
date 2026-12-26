@@ -1,6 +1,6 @@
 # [dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy)
 
-[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -28,6 +28,22 @@ Two loaded pages are a useful sign that browsing works. Only a separate service 
 **When you finish**
 
 Close Services and the browser tabs without changing the saved network settings.
+
+## Technical notes
+
+### How it works
+
+dnscrypt-proxy can accept a local DNS question, check its cache and send a new question to a resolver over an encrypted protocol such as DNSCrypt or DNS over HTTPS. A Windows service marked Running has started, but the browser can still use its own resolver.
+
+### What to check
+
+Ask the administrator whether the test lookup reached this process, whether it came from cache and whether the upstream resolver replied. Use existing diagnostics only. A timeout means no timely answer arrived. `SERVFAIL` is an actual DNS reply reporting failure.
+
+### Example
+
+If the familiar site has a cached address and the new site gets `SERVFAIL`, only the second name needs investigation. The service log can tell you whether that lookup reached an upstream resolver. Neither result by itself establishes how the next HTTPS connection behaved.
+
+Technical reference · [DNSCrypt protocol comparisons](https://dnscrypt.info/faq)
 
 ## Original project
 

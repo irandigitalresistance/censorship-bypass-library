@@ -1,6 +1,6 @@
 # [WebTunnel](https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/webtunnel)
 
-[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Part of an app or service**
 
@@ -30,6 +30,22 @@ The check page can confirm a visit through Tor. It cannot tell which bridge the 
 **When you finish**
 
 Close the session. Keep your saved connection details private.
+
+## Technical notes
+
+### How it works
+
+WebTunnel uses an HTTP Upgrade exchange to move from a web request to a persistent two-way connection. The web service, the upgraded connection to the bridge and Tor’s own circuit are distinct stages. A normal web response from the same host exercises only its web service.
+
+### What to check
+
+For the saved connection, compare the selected transport label, any connection error before Tor becomes ready and the final Tor check. If the browser reports a different active transport or offers no confirmation, keep the WebTunnel result unknown. Leave private bridge details out of the report.
+
+### Example
+
+A normal `HTTP 200` when viewing a public page confirms that a web server answered that request. It provides no evidence of an upgrade. A successful Tor check confirms a Tor path for the check but cannot identify its entry method on its own.
+
+Technical reference · [Tor Project’s overview of WebTunnel](https://blog.torproject.org/introducing-webtunnel-evading-censorship-by-hiding-in-plain-sight/)
 
 ## Original project
 

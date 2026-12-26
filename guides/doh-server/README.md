@@ -1,6 +1,6 @@
 # [doh-server](https://github.com/DNSCrypt/doh-server)
 
-[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#domain-names) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -27,6 +27,22 @@ An active service and a loaded page are useful clues. Firefox may reuse an old a
 **When you finish**
 
 Close Settings without changing the provider or the level of protection.
+
+## Technical notes
+
+### How it works
+
+This project’s `doh-proxy` accepts DNS over HTTPS and passes the DNS question to a separate resolver. The result has two layers. HTTP reports whether the web exchange succeeded. The DNS response code (`RCODE`) describes what happened to the name lookup inside it.
+
+### What to check
+
+Check Firefox’s provider status at the time of the request. If the administrator has existing diagnostics, ask for the HTTP code and DNS result for just the sample. Some browser protection modes permit a fallback, so a loaded page alone cannot identify the resolver.
+
+### Example
+
+`HTTP 200` carrying `SERVFAIL` means a DNS response arrived but the lookup failed. `HTTP 503` means the web service was unavailable for this request. A DNS result cannot be inferred from that status alone.
+
+Technical reference · [DNS over HTTPS (RFC 8484)](https://www.rfc-editor.org/rfc/rfc8484.html)
 
 ## Original project
 

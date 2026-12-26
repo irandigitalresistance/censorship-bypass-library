@@ -1,6 +1,6 @@
 # [Psiphon Conduit](https://github.com/Psiphon-Inc/conduit)
 
-[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#relay-networks) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **Server or shared service**
 
@@ -28,6 +28,20 @@ A rising total indicates activity. An unchanged total can mean the station is id
 **When you finish**
 
 Close the activity screen without changing the volunteer's settings or sharing activity records.
+
+## Technical notes
+
+### How it works
+
+A Conduit station runs Psiphon’s relay component. A coordination service matches a client to an available station. The station then carries traffic between that client and Psiphon infrastructure. Being available, having an active match and transferring bytes are separate states.
+
+### What to check
+
+Read the station’s own cumulative data total twice and check the number of active connections if visible. Keep the display units and reporting period the same. A whole-device data meter can include unrelated apps. Avoid recording client details.
+
+### Example
+
+A station total rising from 25 to 28 MB over 60 seconds averages 50 kB per second using decimal units. A zero change with no active clients is consistent with an idle station. It gives no estimate of the station’s maximum speed.
 
 ## Original project
 

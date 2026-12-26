@@ -1,6 +1,6 @@
 # [strongSwan](https://github.com/strongswan/strongswan)
 
-[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md)
+[Censorship Bypass Library](../../README.md#vpns-and-remote-access) · [فارسی](./README.fa.md) · [Technical notes](#technical-notes)
 
 **App or utility**
 
@@ -28,6 +28,22 @@ An active connection and a fresh page together confirm access to that service. A
 **When you finish**
 
 Close the page and use Disconnect in the app when the office connection is no longer needed.
+
+## Technical notes
+
+### How it works
+
+In an IKEv2 connection, strongSwan negotiates an `IKE_SA` to authenticate the peers and manage the session. A related `CHILD_SA` protects application traffic using IPsec. Its traffic selectors describe which source and destination ranges the agreement covers.
+
+### What to check
+
+If your support team has access to session status, ask whether the IKE association is established, the child association is installed and its incoming and outgoing packet counts change during the page refresh. Share the states and counts without identities or private address ranges.
+
+### Example
+
+`ESTABLISHED` with no installed child association shows progress in negotiation but no confirmed data channel. If both counts increase and the office page asks you to sign in, check the website login separately.
+
+Technical reference · [strongSwan session status and counters](https://docs.strongswan.org/docs/latest/swanctl/swanctlListSas.html)
 
 ## Original project
 
